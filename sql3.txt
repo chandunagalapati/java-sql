@@ -1,0 +1,76 @@
+CREATE DATABASE companyD;
+USE companyD;
+
+CREATE TABLE dept (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(20),
+    location VARCHAR(20)
+);
+
+INSERT INTO dept VALUES 
+(1, 'it', 'ban'), 
+(2, 'hr', 'tirupati'), 
+(3, 'finance', 'hyd'),
+(4, 'sales', 'mum'),
+(5, 'ops', 'delhi');
+
+CREATE TABLE emp (
+    emp_id INT PRIMARY KEY, 
+    emp_name VARCHAR(20),
+    salary INT, 
+    age INT,
+    dept_id INT,
+    manager_id INT, 
+    city VARCHAR(100),
+    FOREIGN KEY (dept_id) REFERENCES dept(dept_id)
+);
+
+INSERT INTO emp VALUES 
+(101, 'chandu', 6000, 25, 1, NULL, 'ban'), 
+(102, 'chaithu', 8796, 21, 1, 101, 'ban'), 
+(103, 'sreenu', 9999, 22, 2, 101, 'hyd'), 
+(104, 'gokul', 99998, 23, 3, NULL, 'chennai'), 
+(105, 'punith', 99997, 24, 2, 103, 'hyd'), 
+(106, 'jeevan', 99996, 25, 3, 104, 'chennai'), 
+(107, 'dinesh', 99995, 76, 4, NULL, 'mum'), 
+(108, 'prabhas', 999990099, 44, 1, 102, 'ban'), 
+(109, 'arun', 8769687, 45, 5, NULL, 'delhi'), 
+(110, 'divya', 98765, 35, 5, 109, 'delhi');
+
+select dept_id,count(*) as chandu_varma from emp group 
+by dept_id having count(*)>=2; 
+
+select * from emp order by salary asc;
+
+select  distinct  city from emp;
+
+select emp_name,salary, 
+case
+    when salary>=80000 then'high'
+    when salary>=50000 then 'medium'
+    else 'low'
+end as salary_catogary from emp;
+select emp_name,salary from emp order by salary desc limit 3;
+select 
+count(*) as total,
+sum(salary) as total_amount,
+avg(salary) as average,
+min(salary) as min,
+max(salary) as max 
+from emp;
+select emp_name,salary,row_number() over(order by salary desc) 
+  as chandu from emp;
+  select emp_name,salary,rank() over(order by salary desc) 
+  as chandu from emp;
+  
+  select emp_name, dept_id,salary, rank() over (partition by dept_id order by salary desc)
+  as dept_rank
+  from emp;
+  select e.emp_name,
+  e.emp_id,
+  d.dept_name from emp e
+  inner join dept d on e.dept_id=d.dept_id;  
+   select e.emp_name,
+  d.dept_name from emp e
+  left join dept d on e.dept_id=d.dept_id; 
+  
